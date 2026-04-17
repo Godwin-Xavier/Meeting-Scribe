@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+  offscreen.html — AI Meeting Transcriber Offscreen Document
+
+  Chrome MV3 requires getUserMedia() with chromeMediaSource:'tab' to be
+  called from an *extension page* context, not from a content script that
+  runs inside a web page.  This invisible offscreen document is that
+  extension-page context.
+
+  Scripts loaded here:
+    audioStream.js       — MediaStream / AudioContext management
+    deepgramClient.js    — Deepgram Nova-2 WebSocket streaming
+    whisperClient.js     — OpenAI Whisper REST batching
+    offscreen.js         — Message handling & orchestration
+-->
+<html>
+  <head><meta charset="utf-8"><title>AI Meeting Transcriber – Audio Capture</title></head>
+  <body>
+    <script src="audioStream.js"></script>
+    <script src="deepgramClient.js"></script>
+    <script src="whisperClient.js"></script>
+    <script src="offscreen.js"></script>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!--
+  settings.html - Extension Options/Settings Page
+  Allows users to:
+  - Select their preferred transcription provider
+  - Enter and test API keys for Deepgram and OpenAI
+  - Configure the LLM provider (OpenAI, Anthropic, Google, custom) and model
+  - Keys are stored securely in chrome.storage.local
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - AI Meeting Transcriber</title>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="tour.css">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Header -->
+    <div class="settings-header">
+      <h1>⚙️ AI Meeting Transcriber Settings</h1>
+      <p>Configure your transcription provider, API keys, and AI model</p>
+      <button class="btn-tour" id="btn-tour">🎓 Take a Tour</button>
+    </div>
+
+    <!-- Transcription Provider -->
+    <div class="settings-card">
+      <h2>Transcription Provider</h2>
+      <p class="card-description">Choose which service to use for real-time transcription.</p>
+
+      <div class="provider-options">
+        <label class="provider-option">
+          <input type="radio" name="provider" value="deepgram" checked>
+          <div class="provider-info">
+            <span class="provider-label">Deepgram (Nova-2)</span>
+            <span class="provider-desc">Real-time WebSocket streaming. Best accuracy and lowest latency. Includes speaker diarization.</span>
+            <span class="provider-badge recommended">Recommended</span>
+          </div>
+        </label>
+
+        <label class="provider-option">
+          <input type="radio" name="provider" value="whisper">
+          <div class="provider-info">
+            <span class="provider-label">OpenAI Whisper</span>
+            <span class="provider-desc">Chunk-based transcription. Good accuracy. Higher latency (5-10s delay). No native speaker diarization.</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- API Keys -->
+    <div class="settings-card">
+      <h2>API Keys</h2>
+      <p class="card-description">Enter your API keys. Keys are stored locally on your device and never sent to third parties.</p>
+
+      <!-- Deepgram -->
+      <div class="api-key-group" id="group-deepgram">
+        <label for="key-deepgram">Deepgram API Key</label>
+        <div class="key-input-row">
+          <input type="password" id="key-deepgram" placeholder="Enter your Deepgram API key" autocomplete="off">
+          <button class="btn-toggle-vis" data-target="key-deepgram" title="Show/Hide">👁️</button>
+          <button class="btn-test" data-provider="deepgram">Test</button>
+        </div>
+        <div class="key-status" id="status-deepgram"></div>
+        <a href="https://console.deepgram.com/" target="_blank" class="key-help">Get a Deepgram API key →</a>
+      </div>
+
+      <!-- OpenAI -->
+      <div class="api-key-group" id="group-openai">
+        <label for="key-openai">OpenAI API Key</label>
+        <div class="key-input-row">
+          <input type="password" id="key-openai" placeholder="Enter your OpenAI API key" autocomplete="off">
+          <button class="btn-toggle-vis" data-target="key-openai" title="Show/Hide">👁️</button>
+          <button class="btn-test" data-provider="whisper">Test</button>
+        </div>
+        <div class="key-status" id="status-openai"></div>
+        <a href="https://platform.openai.com/api-keys" target="_blank" class="key-help">Get an OpenAI API key →</a>
+        <p class="key-note">Required for Whisper transcription AND AI analysis when OpenAI is selected as your LLM provider.</p>
+      </div>
+    </div>
+
+    <!-- LLM Provider & Model -->
+    <div class="settings-card">
+      <h2>🤖 AI Analysis Provider</h2>
+      <p class="card-description">Choose which LLM to use for meeting summaries, requirements extraction, speaker identification, and Q&amp;A.</p>
+
+      <!-- LLM Provider selector -->
+      <div class="api-key-group">
+        <label for="llm-provider">LLM Provider</label>
+        <select id="llm-provider" style="width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;background:#fff;cursor:pointer;">
+          <option value="openai">OpenAI (GPT)</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="google">Google (Gemini)</option>
+          <option value="custom">Custom / Self-hosted (OpenAI-compatible)</option>
+        </select>
+        <p class="key-note" style="margin-top:6px">This controls which provider is used for analysis, summaries, and speaker ID — independent of your transcription choice.</p>
+      </div>
+
+      <!-- LLM Model -->
+      <div class="api-key-group">
+        <label for="llm-model">Model Name</label>
+        <input type="text" id="llm-model" placeholder="e.g. gpt-4o, claude-3-5-sonnet-20241022, gemini-1.5-pro" autocomplete="off">
+        <p class="key-note">Leave blank to use the provider's recommended default. For custom providers, enter the exact model name your server exposes.</p>
+      </div>
+
+      <!-- LLM API Key (shown for non-OpenAI) -->
+      <div class="api-key-group" id="group-llm-key">
+        <label for="key-llm" id="label-llm-key">LLM API Key</label>
+        <div class="key-input-row">
+          <input type="password" id="key-llm" placeholder="Enter your API key for the selected LLM provider" autocomplete="off">
+          <button class="btn-toggle-vis" data-target="key-llm" title="Show/Hide">👁️</button>
+          <button class="btn-test" data-provider="llm" id="btn-test-llm">Test</button>
+        </div>
+        <div class="key-status" id="status-llm"></div>
+        <div id="llm-key-help-links">
+          <!-- Filled dynamically by JS -->
+        </div>
+        <p class="key-note" id="llm-key-note">If using OpenAI as your LLM provider, the OpenAI API key above is used automatically — no need to enter it twice.</p>
+      </div>
+
+      <!-- Custom base URL (only shown for custom provider) -->
+      <div class="api-key-group" id="group-llm-base-url" style="display:none">
+        <label for="llm-base-url">Custom Base URL</label>
+        <input type="url" id="llm-base-url" placeholder="https://your-server.com/v1" autocomplete="off">
+        <p class="key-note">For OpenAI-compatible servers (Ollama, LMStudio, vLLM, Together AI, etc.). Must expose <code>/chat/completions</code>.</p>
+      </div>
+    </div>
+
+    <!-- Auto-Start & Auto-Share -->
+    <div class="settings-card">
+      <h2>⚡ Smart Automation</h2>
+      <p class="card-description">Configure automatic recording and post-meeting delivery — like Tactiq and Otter.ai.</p>
+
+      <!-- Auto-Start Toggle -->
+      <div class="api-key-group">
+        <label class="toggle-row" for="toggle-autostart">
+          <div class="toggle-info">
+            <span class="toggle-label">Auto-Start Recording</span>
+            <span class="toggle-desc">Automatically start recording when you join a Zoho / Zoom / Teams meeting — no button click needed.</span>
+          </div>
+          <label class="toggle-switch" title="Toggle auto-start">
+            <input type="checkbox" id="toggle-autostart">
+            <span class="toggle-slider"></span>
+          </label>
+        </label>
+      </div>
+
+      <!-- Email for Auto-Send -->
+      <div class="api-key-group">
+        <label for="summary-email">📧 Send Summary To (Email)</label>
+        <div class="key-input-row">
+          <input type="email" id="summary-email" placeholder="you@company.com" autocomplete="off">
+        </div>
+        <p class="key-note">After analysis, you'll be prompted to email the summary here. Uses your default mail client.</p>
+      </div>
+
+      <!-- Slack Webhook -->
+      <div class="api-key-group">
+        <label for="slack-webhook">💬 Slack Webhook URL</label>
+        <div class="key-input-row">
+          <input type="url" id="slack-webhook" placeholder="https://hooks.slack.com/services/..." autocomplete="off">
+          <button class="btn-test" id="btn-test-slack">Test</button>
+        </div>
+        <div class="key-status" id="status-slack"></div>
+        <a href="https://api.slack.com/messaging/webhooks" target="_blank" class="key-help">Set up a Slack incoming webhook →</a>
+      </div>
+    </div>
+
+    <!-- Your Identity -->
+    <div class="settings-card">
+      <h2>👤 Your Identity</h2>
+      <p class="card-description">Tell the extension your name. When multichannel mode is active (Deepgram + microphone), every word you speak is captured on a dedicated audio channel and labeled with this name — eliminating any chance of being confused with other participants.</p>
+      <div class="api-key-group">
+        <label for="user-display-name">Your Display Name</label>
+        <input type="text" id="user-display-name" placeholder="e.g. Dilkash" autocomplete="off">
+        <p class="key-note">Used to label your transcript lines. Leave blank to default to "You".</p>
+      </div>
+    </div>
+
+    <!-- Microphone Permission -->
+    <div class="settings-card">
+      <h2>🎤 Microphone Access</h2>
+      <p class="card-description">
+        The extension needs microphone access to capture <strong>your voice</strong> during meetings.
+        Without it, only other participants' audio (from the tab) will be transcribed.
+      </p>
+      <div class="mic-permission-row">
+        <div id="mic-status" class="mic-status">Checking…</div>
+        <button class="btn-mic-grant" id="btn-mic-grant">🎤 Grant Microphone Access</button>
+      </div>
+      <p class="key-note" style="margin-top:8px">
+        Click the button above and allow microphone access when Chrome prompts you.
+        This only needs to be done once — the permission persists across sessions.
+      </p>
+      <div style="margin-top:12px;padding:10px 12px;background:#fef3c7;border-left:4px solid #f59e0b;border-radius:6px;font-size:13px;color:#78350f;line-height:1.5;">
+        <strong>🎧 Wear headphones for perfect speaker separation.</strong>
+        Zappy now uses <strong>dual-stream mode</strong> with an echo-suppression gate: your mic and the meeting audio go to two independent transcription streams, and any mic frame that's just picking up speaker bleed is dropped automatically. If you wear headphones, the gate rarely needs to kick in and your transcript is bulletproof.
+      </div>
+    </div>
+
+    <!-- Save -->
+    <div class="settings-actions">
+      <button class="btn-save" id="btn-save">💾 Save Settings</button>
+      <div class="save-status" id="save-status"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="settings-footer">
+      <p>Zappy AI Scribe v1.7.0</p>
+      <p>Your API keys are stored locally in your browser and are never shared.</p>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="tour.js"></script>
+</body>
+</html>

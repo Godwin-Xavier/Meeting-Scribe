@@ -1,0 +1,559 @@
+/**
+ * styles.css - Floating Panel Styles for AI Meeting Transcriber
+ *
+ * Injected into meeting pages alongside content.js.
+ * Uses scoped class names (ai-t-*) to avoid conflicts with host page styles.
+ */
+
+/* ── Panel Container ─────────────────────────────────────────────────────────── */
+#ai-transcriber-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 420px;
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  color: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+#ai-transcriber-panel:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+.ai-t-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  cursor: grab;
+  user-select: none;
+  border-radius: 12px 12px 0 0;
+}
+
+.ai-t-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ai-t-icon {
+  font-size: 18px;
+}
+
+.ai-t-header-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.ai-t-btn-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.ai-t-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Body ────────────────────────────────────────────────────────────────────── */
+.ai-t-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+/* ── Controls Bar ────────────────────────────────────────────────────────────── */
+.ai-t-controls {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f5;
+  flex-wrap: wrap;
+}
+
+.ai-t-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.ai-t-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ai-t-btn-primary {
+  background: #22c55e;
+  color: #fff;
+}
+.ai-t-btn-primary:hover:not(:disabled) {
+  background: #16a34a;
+}
+
+.ai-t-btn-secondary {
+  background: #f59e0b;
+  color: #fff;
+}
+.ai-t-btn-secondary:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.ai-t-btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+.ai-t-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.ai-t-btn-accent {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+.ai-t-btn-accent:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a6fd6, #6a4092);
+}
+
+/* ── Timer ────────────────────────────────────────────────────────────────────── */
+.ai-t-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #fef2f2;
+  border-bottom: 1px solid #fecaca;
+  font-size: 13px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.ai-t-timer-dot {
+  width: 10px;
+  height: 10px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: ai-t-pulse 1.2s infinite;
+}
+
+@keyframes ai-t-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Error Banner ────────────────────────────────────────────────────────────── */
+.ai-t-error {
+  padding: 8px 14px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 12px;
+  border-bottom: 1px solid #fecaca;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────────────── */
+.ai-t-tabs {
+  display: flex;
+  border-bottom: 2px solid #f0f0f5;
+  padding: 0 8px;
+  overflow-x: auto;
+}
+
+.ai-t-tab {
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+}
+
+.ai-t-tab:hover {
+  color: #1a1a2e;
+}
+
+.ai-t-tab.active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+}
+
+/* ── Tab Content ─────────────────────────────────────────────────────────────── */
+.ai-t-content {
+  flex: 1;
+  overflow: hidden;
+  min-height: 200px;
+  max-height: 50vh;
+}
+
+.ai-t-tab-content {
+  display: none;
+  height: 100%;
+  overflow-y: scroll;
+  padding: 12px 14px;
+}
+
+.ai-t-tab-content.active {
+  display: block;
+}
+
+.ai-t-placeholder {
+  color: #9ca3af;
+  text-align: center;
+  padding: 40px 20px;
+  font-style: italic;
+}
+
+/* ── Transcript Entries ──────────────────────────────────────────────────────── */
+.ai-t-transcript-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-t-entry {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f8f9fa;
+  line-height: 1.5;
+}
+
+.ai-t-entry.ai-t-interim {
+  background: #fef9c3;
+  opacity: 0.7;
+}
+
+.ai-t-timestamp {
+  color: #6b7280;
+  font-size: 11px;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  margin-right: 4px;
+}
+
+.ai-t-speaker {
+  color: #667eea;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.ai-t-text {
+  color: #1a1a2e;
+}
+
+/* ── Sections (Summary, Requirements, Blueprint) ─────────────────────────────── */
+.ai-t-section {
+  margin-bottom: 16px;
+}
+
+.ai-t-section h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #1a1a2e;
+  border-bottom: 1px solid #f0f0f5;
+  padding-bottom: 4px;
+}
+
+.ai-t-section h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0 4px 0;
+  color: #374151;
+}
+
+.ai-t-section ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.ai-t-section li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.ai-t-section p {
+  margin: 4px 0;
+  line-height: 1.6;
+}
+
+/* ── Table ────────────────────────────────────────────────────────────────────── */
+.ai-t-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.ai-t-table th {
+  background: #f3f4f6;
+  padding: 6px 8px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.ai-t-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.ai-t-table tr:hover td {
+  background: #f8f9ff;
+}
+
+/* ── Badges ──────────────────────────────────────────────────────────────────── */
+.ai-t-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.ai-t-badge-high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.ai-t-badge-medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.ai-t-badge-low {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* ── Blueprint Stages ────────────────────────────────────────────────────────── */
+.ai-t-stages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.ai-t-stage-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ── Code Blocks ─────────────────────────────────────────────────────────────── */
+.ai-t-code-block {
+  margin: 8px 0;
+}
+
+.ai-t-code-block pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 11px;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  line-height: 1.5;
+}
+
+.ai-t-module {
+  margin-bottom: 12px;
+  padding: 8px;
+  border: 1px solid #f0f0f5;
+  border-radius: 8px;
+}
+
+/* ── Export Bar ───────────────────────────────────────────────────────────────── */
+.ai-t-export-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-top: 1px solid #f0f0f5;
+  background: #fafafa;
+  border-radius: 0 0 12px 12px;
+}
+
+.ai-t-export-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.ai-t-export-btn {
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ai-t-export-btn:hover:not(:disabled) {
+  background: #667eea;
+  color: #fff;
+  border-color: #667eea;
+}
+
+.ai-t-export-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── History Panel ────────────────────────────────────────────────────────────── */
+.ai-t-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.ai-t-history-header h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #1a1a2e;
+}
+
+#ai-t-history-count {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.ai-t-history-empty {
+  color: #9ca3af;
+  text-align: center;
+  padding: 30px 20px;
+  font-style: italic;
+  font-size: 12px;
+}
+
+.ai-t-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.15s;
+}
+
+.ai-t-history-item:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.ai-t-history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-t-history-date {
+  font-weight: 600;
+  font-size: 13px;
+  color: #1a1a2e;
+  margin-bottom: 2px;
+}
+
+.ai-t-history-platform {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.ai-t-history-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ai-t-history-btn {
+  padding: 4px 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 5px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.ai-t-history-btn:hover {
+  background: #667eea;
+  color: #fff;
+  border-color: #667eea;
+}
+
+.ai-t-history-load {
+  font-weight: 500;
+}
+
+.ai-t-history-delete {
+  padding: 4px 8px;
+}
+
+.ai-t-history-delete:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+/* ── Scrollbar Styling ───────────────────────────────────────────────────────── */
+.ai-t-tab-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ai-t-tab-content::-webkit-scrollbar-track {
+  background: #f0f1f3;
+  border-radius: 4px;
+}
+
+.ai-t-tab-content::-webkit-scrollbar-thumb {
+  background: #b0b8c8;
+  border-radius: 4px;
+  border: 1px solid #f0f1f3;
+}
+
+.ai-t-tab-content::-webkit-scrollbar-thumb:hover {
+  background: #8b95a5;
+}

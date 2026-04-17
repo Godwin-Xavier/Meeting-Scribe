@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "Zappy AI Scribe — Meeting Transcriber & Analyzer",
+  "version": "1.8.2",
+  "description": "Auto-start recording, real-time AI transcription, meeting Q&A, smart score & auto-share — for Zoho Meeting, Zoom Web, MS Teams and Google Meet. Supports OpenAI, Anthropic, and Google Gemini.",
+  "permissions": [
+    "tabs",
+    "tabCapture",
+    "activeTab",
+    "storage",
+    "scripting",
+    "offscreen",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://api.deepgram.com/*",
+    "wss://api.deepgram.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://meeting.zoho.com/*",
+    "https://meet.zoho.com/*",
+    "https://meeting.zoho.in/*",
+    "https://meet.zoho.in/*",
+    "https://meeting.zoho.eu/*",
+    "https://meet.zoho.eu/*",
+    "https://meeting.zoho.com.au/*",
+    "https://meet.zoho.com.au/*",
+    "https://meeting.zoho.jp/*",
+    "https://meet.zoho.jp/*",
+    "https://meeting.zoho.biz/*",
+    "https://meet.zoho.biz/*",
+    "https://*.zoom.us/*",
+    "https://zoom.us/*",
+    "https://teams.microsoft.com/*",
+    "https://*.teams.microsoft.com/*",
+    "https://teams.live.com/*",
+    "https://meet.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meeting.zoho.com/*",
+        "https://meet.zoho.com/*",
+        "https://meeting.zoho.in/*",
+        "https://meet.zoho.in/*",
+        "https://meeting.zoho.eu/*",
+        "https://meet.zoho.eu/*",
+        "https://meeting.zoho.com.au/*",
+        "https://meet.zoho.com.au/*",
+        "https://meeting.zoho.jp/*",
+        "https://meet.zoho.jp/*",
+        "https://meeting.zoho.biz/*",
+        "https://meet.zoho.biz/*",
+        "https://*.zoom.us/*",
+        "https://zoom.us/*",
+        "https://teams.microsoft.com/*",
+        "https://*.teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://meet.google.com/*"
+      ],
+      "js": [
+        "audioStream.js",
+        "deepgramClient.js",
+        "whisperClient.js",
+        "analysisService.js",
+        "zohoBlueprintService.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Zappy AI Scribe — Click to start/stop recording",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "settings.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["ui.html", "styles.css", "icons/*", "pcm-processor.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
